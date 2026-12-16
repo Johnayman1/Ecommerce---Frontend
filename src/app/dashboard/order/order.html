@@ -1,0 +1,90 @@
+<div class="orders-page">
+  <div class="page-header">
+    <div>
+      <h2>Orders</h2>
+      <p>Manage and track your customer orders.</p>
+    </div>
+
+    <div class="orders-count">{{ orders.length }} Orders</div>
+  </div>
+
+  <div class="orders-filter">
+    <label for="status">Filter by status:</label>
+
+    <select id="status" [(ngModel)]="selectedStatus" (ngModelChange)="filterOrders()">
+      <option value="All">All Orders</option>
+      <option value="pending">pending</option>
+      <option value="preparing">preparing</option>
+      <option value="shipped">shipped</option>
+      <option value="delivered">delivered</option>
+      <option value="rejected">rejected</option>
+      <option value="cancelledByAdmin">cancelledByAdmin</option>
+      <option value="cancelledByUser">cancelledByUser</option>
+      <option value="refund">refund</option>
+    </select>
+  </div>
+
+  @if (loading) {
+    <div class="loading">Loading orders...</div>
+  } @else {
+    <div class="orders-table-container">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Products</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (order of filteredOrders; track order._id) {
+            <tr>
+              <td class="order-id">#{{ order._id.slice(-6) }}</td>
+
+              <td>{{ order.user.name }}</td>
+
+              <td>
+                <div class="order-products">
+                  @for (item of order.items; track $index) {
+                    <div class="product-name">{{ item.product.name }} x {{ item.quantity }}</div>
+                  }
+                </div>
+              </td>
+
+              <td>{{ getTotalItems(order) }}</td>
+
+              <td class="order-total">{{ order.total | number: '1.2-2' }} EGP</td>
+
+              <td>
+                <select
+                  [ngModel]="order.status"
+                  (ngModelChange)="updateOrderStatus(order, $event)"
+                  [ngClass]="order.status.toLowerCase()"
+                >
+                  @for (status of statuses; track status) {
+                    <option [value]="status">
+                      {{ status }}
+                    </option>
+                  }
+                </select>
+              </td>
+
+              <td>
+                {{ order.createdAt | date: 'dd MMM yyyy' }}
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty-message">No orders found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

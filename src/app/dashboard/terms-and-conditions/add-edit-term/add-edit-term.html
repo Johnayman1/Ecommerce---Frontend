@@ -1,0 +1,137 @@
+
+<div class="modal-overlay">
+  <div class="terms-modal">
+
+    <div class="modal-header">
+      <div>
+        <h3>{{ isEditMode ? 'Edit Terms & Conditions' : 'Create Terms & Conditions' }}</h3>
+        <p>Manage your terms and their sections.</p>
+      </div>
+
+      <button class="close-btn" type="button" (click)="closed.emit()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <form (ngSubmit)="saveTerms()">
+
+      <div class="form-group">
+        <label>Document Title</label>
+        <input
+          type="text"
+          name="title"
+          [(ngModel)]="form.title"
+          placeholder="Enter document title"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Version</label>
+        <input
+          type="text"
+          name="version"
+          [(ngModel)]="form.version"
+          placeholder="e.g. 1.0"
+          required
+        />
+      </div>
+
+      <div class="sections-header">
+        <div>
+          <h4>Sections</h4>
+          <p>Add and organize your terms sections.</p>
+        </div>
+
+        <button type="button" class="add-section-btn" (click)="addSection()">
+          <i class="bi bi-plus-lg"></i>
+          Add Section
+        </button>
+      </div>
+
+      @for (section of form.sections; track $index; let i = $index) {
+        <div class="section-form">
+
+          <div class="section-form-header">
+            <h5>Section {{ i + 1 }}</h5>
+
+            <div class="section-actions">
+              <button
+                type="button"
+                title="Move up"
+                [disabled]="i === 0"
+                (click)="moveSection(i, -1)"
+              >
+                <i class="bi bi-arrow-up"></i>
+              </button>
+
+              <button
+                type="button"
+                title="Move down"
+                [disabled]="i === form.sections.length - 1"
+                (click)="moveSection(i, 1)"
+              >
+                <i class="bi bi-arrow-down"></i>
+              </button>
+
+              <button
+                type="button"
+                class="remove-btn"
+                title="Remove section"
+                (click)="removeSection(i)"
+              >
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Heading</label>
+            <input
+              type="text"
+              [name]="'heading' + i"
+              [(ngModel)]="section.heading"
+              placeholder="Enter section heading"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Content</label>
+            <textarea
+              [name]="'content' + i"
+              [(ngModel)]="section.content"
+              rows="5"
+              placeholder="Enter section content"
+              required
+            ></textarea>
+          </div>
+
+        </div>
+      } @empty {
+        <div class="empty-sections">
+          No sections yet. Click "Add Section" to get started.
+        </div>
+      }
+
+      <div class="modal-footer">
+        <button type="button" class="cancel-btn" (click)="closed.emit()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="save-btn"
+          [disabled]="saving || !form.title.trim() || !form.version.trim() || form.sections.length === 0"
+        >
+          @if (saving) {
+            Saving...
+          } @else {
+            Save Terms
+          }
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

@@ -1,0 +1,246 @@
+<div class="reports-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h2>Sales Reports</h2>
+      <p>Track your store performance and sales analytics.</p>
+    </div>
+  </div>
+
+  <!-- Date Filters -->
+  <div class="filter-card">
+
+    <div class="date-field">
+      <label for="startDate">Start Date</label>
+      <input
+        type="date"
+        id="startDate"
+        [(ngModel)]="startDate"
+        [max]="endDate || null"
+      />
+    </div>
+
+    <div class="date-field">
+      <label for="endDate">End Date</label>
+      <input
+        type="date"
+        id="endDate"
+        [(ngModel)]="endDate"
+        [min]="startDate || null"
+      />
+    </div>
+
+    <button
+      class="generate-btn"
+      (click)="getSalesReport()"
+      [disabled]="loading || (startDate && endDate && startDate > endDate)"
+    >
+      <i class="bi bi-bar-chart-line"></i>
+      Generate Report
+    </button>
+
+    <button class="reset-btn" (click)="resetFilters()" [disabled]="loading">
+      Reset
+    </button>
+
+  </div>
+
+  @if (loading) {
+    <div class="loading">
+      Loading sales report...
+    </div>
+  } @else if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+  } @else if (report) {
+
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+
+      <div class="summary-card">
+        <div class="summary-icon revenue-icon">
+          <i class="bi bi-currency-exchange"></i>
+        </div>
+        <div>
+          <p>Total Revenue</p>
+          <h3>
+            {{ overallSales?.totalSalesAmount ?? 0 | number:'1.2-2' }} EGP
+          </h3>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon units-icon">
+          <i class="bi bi-box-seam"></i>
+        </div>
+        <div>
+          <p>Units Sold</p>
+          <h3>{{ overallSales?.totalUnits ?? 0 }}</h3>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon orders-icon">
+          <i class="bi bi-cart-check"></i>
+        </div>
+        <div>
+          <p>Total Purchases</p>
+          <h3>{{ overallSales?.numberOfPurchases ?? 0 }}</h3>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon average-icon">
+          <i class="bi bi-graph-up"></i>
+        </div>
+        <div>
+          <p>Average Purchase</p>
+          <h3>
+            {{
+              overallSales?.numberOfPurchases
+                ? (overallSales!.totalSalesAmount / overallSales!.numberOfPurchases)
+                : 0 | number:'1.2-2'
+            }} EGP
+          </h3>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Monthly Sales -->
+    <section class="report-section">
+      <div class="section-header">
+        <div>
+          <h3>Monthly Sales</h3>
+          <p>Revenue performance over time.</p>
+        </div>
+      </div>
+
+      @if (report.monthlySales.length > 0) {
+        <div class="monthly-chart">
+
+          @for (sale of report.monthlySales; track $index) {
+            <div class="chart-row">
+
+              <div class="chart-month">
+                {{ getMonthName(sale._id.month) }}
+                {{ sale._id.year }}
+              </div>
+
+              <div class="chart-bar-container">
+                <div
+                  class="chart-bar"
+                  [style.width.%]="(sale.totalRevenue / maxMonthlyRevenue) * 100"
+                ></div>
+              </div>
+
+              <div class="chart-value">
+                {{ sale.totalRevenue | number:'1.0-0' }} EGP
+              </div>
+
+            </div>
+          }
+
+        </div>
+      } @else {
+        <p class="empty-message">No monthly sales data available.</p>
+      }
+    </section>
+
+    <!-- Top Products -->
+    <section class="report-section">
+
+      <div class="section-header">
+        <div>
+          <h3>Top Selling Products</h3>
+          <p>Your best-performing products by revenue.</p>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Product</th>
+              <th>Units Sold</th>
+              <th>Revenue</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (product of report.topProducts; track product._id; let i = $index) {
+              <tr>
+                <td>{{ i + 1 }}</td>
+                <td class="bold-text">{{ product.name }}</td>
+                <td>{{ product.quantitySold }}</td>
+                <td class="revenue-text">
+                  {{ product.revenue | number:'1.2-2' }} EGP
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="empty-message">
+                  No products found.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- Top Customers -->
+    <section class="report-section">
+
+      <div class="section-header">
+        <div>
+          <h3>Top Customers</h3>
+          <p>Customers ranked by total spending.</p>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Customer</th>
+              <th>Email</th>
+              <th>Purchases</th>
+              <th>Units</th>
+              <th>Total Spent</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (user of report.topUsers; track user._id; let i = $index) {
+              <tr>
+                <td>{{ i + 1 }}</td>
+                <td class="bold-text">{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.totalPurchases }}</td>
+                <td>{{ user.quantitySold }}</td>
+                <td class="revenue-text">
+                  {{ user.totalSpent | number:'1.2-2' }} EGP
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="empty-message">
+                  No customers found.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+  }
+
+</div>

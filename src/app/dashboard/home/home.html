@@ -1,0 +1,135 @@
+<div class="home-page">
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-label">DISCOVER YOUR STYLE</span>
+
+      <h1>Style that speaks for you.</h1>
+
+      <p>
+        Discover the latest trends and find your perfect look
+        with our exclusive collection.
+      </p>
+
+      <a routerLink="/products" class="shop-btn">
+        Shop Now <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- New Arrivals -->
+  <section class="products-section">
+
+    <div class="section-header">
+      <div>
+        <span class="section-label">JUST LANDED</span>
+        <h2>New Arrivals</h2>
+        <p>Discover our latest collection.</p>
+      </div>
+
+      <a routerLink="/products" class="view-all">
+        View All <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="products-grid">
+
+      @for (product of newArrivals; track product._id) {
+        <div class="product-card">
+
+          <div class="product-image">
+            <img
+              [src]="staticURL + product.imgUrl"
+              [alt]="product.name"
+            />
+
+            <span class="product-badge">New</span>
+          </div>
+
+          <div class="product-info">
+            <h3>{{ product.name }}</h3>
+
+            <p class="product-description">
+              {{ product.description }}
+            </p>
+
+            <div class="product-bottom">
+              <span class="product-price">
+                {{ product.price }} EGP
+              </span>
+
+              <a [routerLink]="['/products/', product.slug]">
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      } @empty {
+        <p class="empty-message">No new arrivals available.</p>
+      }
+
+    </div>
+  </section>
+
+
+  <!-- Best Sellers -->
+  <section class="products-section best-sellers-section">
+
+    <div class="section-header">
+      <div>
+        <span class="section-label">CUSTOMER FAVORITES</span>
+        <h2>Best Sellers</h2>
+        <p>Our most-loved products.</p>
+      </div>
+
+      <a routerLink="/products" class="view-all">
+        View All <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="products-grid">
+
+      @for (product of bestSellers; track product._id) {
+        <div class="product-card">
+
+          <div class="product-image">
+            <img
+              [src]="staticURL + product.imgUrl"
+              [alt]="product.name"
+            />
+
+            <span class="product-badge bestseller-badge">
+              Best Seller
+            </span>
+          </div>
+
+          <div class="product-info">
+            <h3>{{ product.name }}</h3>
+
+            <p class="product-description">
+              {{ product.description }}
+            </p>
+
+            <div class="product-bottom">
+              <span class="product-price">
+                {{ product.price }} EGP
+              </span>
+
+              <a [routerLink]="['/products', product.slug]">
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      } @empty {
+        <p class="empty-message">No best sellers available.</p>
+      }
+
+    </div>
+  </section>
+
+</div>

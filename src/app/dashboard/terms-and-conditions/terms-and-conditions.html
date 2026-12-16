@@ -1,0 +1,66 @@
+<div class="terms-page">
+  <div class="page-header">
+    <div>
+      <h2>Terms & Conditions</h2>
+      <p>Manage your store's terms and conditions.</p>
+    </div>
+
+    <button class="add-btn" (click)="openEditForm()">
+      <i class="bi bi-pencil-square"></i>
+      {{ terms ? 'Edit Terms' : 'Create Terms' }}
+    </button>
+  </div>
+
+  @if (loading) {
+    <div class="loading">Loading terms and conditions...</div>
+  } @else if (terms) {
+    <div class="terms-card">
+      <div class="terms-header">
+        <div>
+          <h3>{{ terms.title }}</h3>
+          <span class="version">Version {{ terms.version }}</span>
+        </div>
+
+        <div class="terms-actions">
+          <span [class.active]="terms.isActive">
+            {{ terms.isActive ? 'Active' : 'Inactive' }}
+          </span>
+
+          <button (click)="toggleActivation()">
+            {{ terms.isActive ? 'Deactivate' : 'Activate' }}
+          </button>
+
+          <button (click)="openEditForm()">Edit</button>
+
+          <button (click)="deleteTerms()">Delete</button>
+        </div>
+      </div>
+
+      <div class="terms-sections">
+        @for (section of terms.sections; track section._id; let i = $index) {
+          <div class="section-card">
+            <div class="section-heading">
+              <span class="section-number">{{ section.order }}</span>
+              <h4>{{ section.heading }}</h4>
+            </div>
+
+            <p>{{ section.content }}</p>
+          </div>
+        } @empty {
+          <p class="empty-message">No sections have been added yet.</p>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <i class="bi bi-file-earmark-text"></i>
+      <h3>No Terms & Conditions Yet</h3>
+      <p>Create your store's terms and conditions to get started.</p>
+      <button class="add-btn" (click)="openEditForm()">Create Terms</button>
+    </div>
+  }
+
+  @if (showForm) {
+    <app-add-edit-term [terms]="terms" (saved)="onTermsSaved()" (closed)="closeForm()" />
+  }
+</div>

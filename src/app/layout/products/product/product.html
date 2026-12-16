@@ -1,0 +1,29 @@
+<div class="product-card">
+  <div class="product-image">
+    <img [src]="staticURL + myProduct.imgUrl" [alt]="myProduct.name" />
+
+    @if (myProduct.stock === 0) {
+      <span class="stock-badge">Out of Stock</span>
+    }
+  </div>
+
+  <div class="product-info">
+    <h4>{{ myProduct.name }}</h4>
+
+    <p class="product-description">
+      {{ myProduct.description }}
+    </p>
+
+    <div class="product-bottom">
+      <span class="product-price"> {{ myProduct.price }} EGP </span>
+
+      @if (myProduct.stock <= 3 && myProduct.stock > 0) {
+        <span class="product-stock low-stock"> Only {{ myProduct.stock }} left! </span>
+      } @else if (myProduct.stock === 0) {
+        <span class="product-stock out-of-stock"> Out of Stock </span>
+      }
+    </div>
+
+    <a [routerLink]="'/products/' + myProduct.slug">Read-more</a>
+  </div>
+</div>

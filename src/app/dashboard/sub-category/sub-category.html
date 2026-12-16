@@ -1,0 +1,24 @@
+<div class="products-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Manage the Sub Categories</h1>
+
+    <button class="add-product-btn" routerLink="/dashboard/sub-categories/add">
+      <i class="bi bi-plus-lg"></i>
+      + Add Category
+    </button>
+  </div>
+
+  @for (subCategory of subCategories; track subCategory._id) {
+    <section class="category-section">
+      <app-sub-category-card [subCategory]="subCategory"></app-sub-category-card>
+    </section>
+  }
+
+  @if (subCategories.length === 0) {
+    <div class="empty-products">
+      <h3>No sub categories Available</h3>
+      <p>We couldn't find any sub-category right now.</p>
+    </div>
+  }
+</div>

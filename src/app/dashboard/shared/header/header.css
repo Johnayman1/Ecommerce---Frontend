@@ -1,0 +1,84 @@
+.ecommerce-navbar {
+  background-color: #ffffff;
+  padding: 18px 0;
+  border-bottom: 1px solid #eeeeee;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Brand */
+.navbar-brand {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #222831;
+}
+
+/* Navigation links */
+.navbar-nav {
+  gap: 15px;
+}
+
+.nav-link {
+  color: #555;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 16px !important;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #e76f51;
+}
+
+.nav-link.active {
+  color: #e76f51;
+  background-color: #fff1ed;
+  border-radius: 8px;
+}
+
+/* Authentication */
+.auth-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.login-link {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.login-link:hover {
+  color: #e76f51;
+}
+
+.signup-btn {
+  text-decoration: none;
+  background-color: #e76f51;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.signup-btn:hover {
+  background-color: #d85b3d;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .ecommerce-navbar .container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .navbar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

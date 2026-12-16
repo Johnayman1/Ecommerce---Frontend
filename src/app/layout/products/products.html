@@ -1,0 +1,51 @@
+<div class="products-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Our Collection</h1>
+    <p>Discover products made for your style.</p>
+  </div>
+
+  @for (category of categoryGroups; track category.id) {
+
+    <section class="category-section">
+
+      <!-- Category Title -->
+      <div class="category-header">
+        <h2>{{ category.name }}</h2>
+        <span class="category-line"></span>
+      </div>
+
+      @for (sub of category.subCategories; track sub.id) {
+
+        <div class="subcategory-section">
+
+          <!-- Subcategory Title -->
+          <div class="subcategory-header">
+            <h3>{{ sub.name }}</h3>
+            <span>{{ sub.products.length }} Products</span>
+          </div>
+
+          <!-- Products Grid -->
+          <div class="products-grid">
+            @for (product of sub.products; track product._id) {
+              <app-product [myProduct]="product"></app-product>
+            }
+          </div>
+
+        </div>
+
+      }
+
+    </section>
+
+  }
+
+  @if (categoryGroups.length === 0) {
+    <div class="empty-products">
+      <h3>No Products Available</h3>
+      <p>We couldn't find any products right now.</p>
+    </div>
+  }
+
+</div>

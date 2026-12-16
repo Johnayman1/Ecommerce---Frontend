@@ -1,0 +1,84 @@
+
+<div class="profile-page">
+
+  <div class="page-header">
+    <div>
+      <h2>My Profile</h2>
+      <p>Manage your account information and personal details.</p>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="loading">Loading profile...</div>
+  } @else {
+    <div class="profile-container">
+
+      <!-- Profile Header -->
+      <div class="profile-banner">
+        <div class="profile-avatar">
+          <i class="bi bi-person-fill"></i>
+        </div>
+
+        <div class="profile-heading">
+          <h3>{{ name || 'User' }}</h3>
+          <span class="role-badge">
+            {{ role || 'user' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Account Information -->
+      <div class="profile-card">
+        <div class="card-header">
+          <div>
+            <h4>Personal Information</h4>
+            <p>Your account details</p>
+          </div>
+          <i class="bi bi-person-vcard"></i>
+        </div>
+
+        <div class="profile-details">
+
+          <div class="detail-item">
+            <div class="detail-icon">
+              <i class="bi bi-person"></i>
+            </div>
+            <div>
+              <span>Full Name</span>
+              <strong>{{ name || 'Not provided' }}</strong>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon">
+              <i class="bi bi-envelope"></i>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon">
+              <i class="bi bi-telephone"></i>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <div>
+              <span>Account Role</span>
+              <strong>{{ role || 'user' }}</strong>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="profile-note">
+        <i class="bi bi-info-circle"></i>
+        <span>Your account information is currently displayed in read-only mode.</span>
+      </div>
+
+    </div>
+  }
+</div>

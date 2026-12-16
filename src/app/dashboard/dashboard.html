@@ -1,0 +1,94 @@
+<div class="dashboard-container">
+
+  <aside class="sidebar">
+
+    <div class="sidebar-logo">
+      <i class="bi bi-bag-heart"></i>
+      <h2>STYLE STORE</h2>
+    </div>
+
+    <div class="sidebar-menu">
+
+      <p class="menu-title">MAIN MENU</p>
+
+      <a routerLink="/dashboard"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-grid"></i>
+        Dashboard
+      </a>
+
+      <a routerLink="/dashboard/products" routerLinkActive="active">
+        <i class="bi bi-box-seam"></i>
+        Products
+      </a>
+
+      <a routerLink="/dashboard/categories" routerLinkActive="active">
+        <i class="bi bi-tags"></i>
+        Categories
+      </a>
+
+      <a routerLink="/dashboard/sub-categories" routerLinkActive="active">
+        <i class="bi bi-tags"></i>
+        Sub Categories
+      </a>
+
+      <a routerLink="/dashboard/users" routerLinkActive="active">
+        <i class="bi bi-people"></i>
+        Users
+      </a>
+
+      <a routerLink="/dashboard/orders" routerLinkActive="active">
+        <i class="bi bi-cart"></i>
+        Orders
+      </a>
+
+      <a routerLink="/dashboard/report" routerLinkActive="active">
+        <i class="bi bi-cart"></i>
+        Report
+      </a>
+
+      <a routerLink="/dashboard/testimonials" routerLinkActive="active">
+        <i class="bi bi-cart"></i>
+        Testmoniols
+      </a>
+
+      <a routerLink="/dashboard/faq" routerLinkActive="active">
+        <i class="bi bi-cart"></i>
+        FAQ
+      </a>
+
+      <a routerLink="/dashboard/terms-conditions" routerLinkActive="active">
+        <i class="bi bi-cart"></i>
+        Terms & Conditions
+      </a>
+
+      <a routerLink="/dashboard/my-profile" routerLinkActive="active">
+        <i class="bi bi-cart"></i>
+        My Profile
+      </a>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button (click)="logout()">
+        <i class="bi bi-box-arrow-left"></i>
+        Logout
+      </button>
+    </div>
+
+  </aside>
+
+  <main class="dashboard-main">
+
+    <header class="dashboard-header">
+      <h3>Admin Dashboard</h3>
+      <span>Welcome back, Admin</span>
+    </header>
+
+    <div class="dashboard-content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </main>
+
+</div>

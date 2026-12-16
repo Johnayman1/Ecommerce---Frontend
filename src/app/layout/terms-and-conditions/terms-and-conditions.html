@@ -1,0 +1,52 @@
+<div class="terms-page">
+  <!-- Header -->
+  <div class="terms-header">
+    <span class="terms-label">LEGAL INFORMATION</span>
+    <h1>Terms & Conditions</h1>
+    <p>Please read these terms carefully before using our website or placing an order.</p>
+  </div>
+
+  <!-- Terms Content -->
+  <div class="terms-container">
+    @if (terms) {
+      <div class="terms-content">
+        <div class="terms-top">
+          <div>
+            <span class="document-label">OUR POLICIES</span>
+            <h2>{{ terms.title }}</h2>
+          </div>
+
+          <div class="terms-version">
+            <span>Version</span>
+            <strong>{{ terms.version }}</strong>
+          </div>
+        </div>
+
+        <div class="terms-divider"></div>
+
+        <div class="terms-sections">
+          @for (section of terms.sections; track $index) {
+            <section class="terms-section">
+              <h3>{{ section.heading }}</h3>
+              <p>{{ section.content }}</p>
+            </section>
+          }
+        </div>
+
+        <div class="terms-footer">
+          <i class="bi bi-shield-check"></i>
+          <p>
+            Thank you for choosing us. By using our website, you acknowledge that you have read and
+            agreed to these terms.
+          </p>
+        </div>
+      </div>
+    } @else {
+      <div class="terms-empty">
+        <i class="bi bi-file-earmark-text"></i>
+        <h3>Terms & Conditions Unavailable</h3>
+        <p>Please check back later.</p>
+      </div>
+    }
+  </div>
+</div>

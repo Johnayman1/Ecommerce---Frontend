@@ -1,0 +1,36 @@
+<div class="product-details-page">
+  @if (myProduct) {
+    <div class="product-details-card">
+
+      <div class="product-image">
+        <img
+          [src]="staticURL + myProduct.imgUrl"
+          [alt]="myProduct.name"
+        />
+      </div>
+
+      <div class="product-info">
+        <span class="product-label">PRODUCT DETAILS</span>
+
+        <h1>{{ myProduct.name }}</h1>
+
+        <p class="product-description">
+          {{ myProduct.description }}
+        </p>
+
+        <div class="product-divider"></div>
+
+        <div class="product-price">
+          <span>Price</span>
+          <strong>{{ myProduct.price }} EGP</strong>
+        </div>
+
+        <button class="add-to-cart-btn" (click)="addToCart(myProduct)">
+          <i class="bi bi-cart-plus"></i>
+          Add to Cart
+        </button>
+      </div>
+
+    </div>
+  }
+</div>

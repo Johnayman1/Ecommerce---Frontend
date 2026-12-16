@@ -1,0 +1,68 @@
+<div class="product-form-page">
+  <div class="form-header">
+    <div>
+      <span class="form-label">Category MANAGEMENT</span>
+      <h1>{{ isEditMode ? 'Edit Category' : 'Add New Category' }}</h1>
+      <p>
+        {{
+          isEditMode
+            ? 'Update your category information.'
+            : 'Fill in the details to add a new category to your store.'
+        }}
+      </p>
+    </div>
+
+    <a routerLink="/dashboard/categories" class="back-btn">
+      <i class="bi bi-arrow-left"></i>
+      Back to Categories
+    </a>
+  </div>
+
+  <form #categoryForm="ngForm" (ngSubmit)="submitCategory(categoryForm)">
+    <div class="form-layout">
+      <!-- Left: Product Information -->
+      <div class="form-main">
+        <div class="form-card">
+          <h3>Basic Information</h3>
+
+          <div class="form-group">
+            <label for="name">Category Name *</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              [(ngModel)]="category.name"
+              placeholder="Enter category name"
+              required
+              minlength="3"
+              #name="ngModel"
+            />
+
+            @if (name.invalid && name.touched) {
+              <small class="error">Product name is required (minimum 3 characters).</small>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Organization and Status -->
+      <div class="form-sidebar">
+        <div class="form-card">
+          <h3>Category Status</h3>
+
+          <label class="status-option">
+            <div>
+              <strong>Active Category</strong>
+              <p>Make this category visible in your store.</p>
+            </div>
+            <input type="checkbox" name="isActive" [(ngModel)]="category.isActive" />
+          </label>
+        </div>
+        <button type="submit" class="submit-btn" [disabled]="categoryForm.invalid">
+          <i class="bi bi-check-circle"></i>
+          {{ isEditMode ? 'Update Category' : 'Create Category' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

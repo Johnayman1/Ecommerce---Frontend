@@ -1,0 +1,33 @@
+<div class="product-card">
+  <div class="product-image">
+    <img [src]="staticURL + myProduct.imgUrl" [alt]="myProduct.name" />
+
+    @if (myProduct.stock === 0) {
+      <span class="stock-badge">Out of Stock</span>
+    }
+  </div>
+
+  <div class="product-info">
+    <h4>{{ myProduct.name }}</h4>
+
+    <p class="product-description">
+      {{ myProduct.description }}
+    </p>
+
+    <div class="product-bottom">
+      <span class="product-price"> {{ myProduct.price }} EGP </span>
+      <span class="product-stock"> {{ myProduct.stock }} left </span>
+    </div>
+  </div>
+  <div class="product-actions">
+    <button class="edit-btn" [routerLink]="['/dashboard/products/', myProduct.slug]">
+      <i class="bi bi-pencil-square"></i>
+      Edit
+    </button>
+
+    <button class="delete-btn" (click)="deleteProduct(myProduct._id)">
+      <i class="bi bi-trash"></i>
+      Delete
+    </button>
+  </div>
+</div>

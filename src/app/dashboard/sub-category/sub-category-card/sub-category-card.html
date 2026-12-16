@@ -1,0 +1,16 @@
+<div class="product-card">
+  <div class="product-info">
+    <h4>{{ subCategory.name }}</h4>
+  </div>
+  <div class="product-actions">
+    <button class="edit-btn" [routerLink]="['/dashboard/sub-categories/', subCategory.slug]">
+      <i class="bi bi-pencil-square"></i>
+      Edit
+    </button>
+
+    <button class="delete-btn" (click)="deleteSubCategory(subCategory._id)">
+      <i class="bi bi-trash"></i>
+      Delete
+    </button>
+  </div>
+</div>

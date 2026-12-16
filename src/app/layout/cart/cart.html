@@ -1,0 +1,134 @@
+<div class="cart-page">
+  <div class="page-header">
+    <h2>Shopping Cart</h2>
+    <span>{{ items.length }} Products</span>
+  </div>
+
+  @if (loading) {
+    <p class="loading">Loading your cart...</p>
+  } @else if (!LoggedIn && guestItems.length === 0) {
+    <div class="empty-cart">
+      <h3>Your cart is empty</h3>
+    </div>
+  } @else if (!LoggedIn) {
+    @for (item of guestItems; track item.productId) {
+      <div class="cart-item">
+        <img [src]="staticURL + item.imgUrl" [alt]="item.name" />
+
+        <div class="item-info">
+          <h4>{{ item.name }}</h4>
+
+          <p>{{ item.price | currency: 'EGP ' }}</p>
+
+          <div class="quantity-control">
+            <button
+              (click)="updateGuestQuantity(item, item.quantity - 1)"
+              [disabled]="item.quantity <= 1"
+            >
+              -
+            </button>
+
+            <span>{{ item.quantity }}</span>
+
+            <button (click)="updateGuestQuantity(item, item.quantity + 1)">+</button>
+          </div>
+        </div>
+
+        <button class="remove-btn" (click)="removeGuestItem(item.productId)">Remove</button>
+      </div>
+    }
+
+    <h3>Total: {{ guestTotal | currency: 'EGP ' }}</h3>
+
+    <button routerLink="/login">Login to Checkout</button>
+  } @else if (items.length === 0) {
+    <div class="empty-cart">
+      <i class="bi bi-cart-x"></i>
+      <h3>Your cart is empty</h3>
+      <p>Discover our products and add your favorites.</p>
+      <a routerLink="/products" class="shop-btn">Continue Shopping</a>
+    </div>
+  } @else {
+    <div class="cart-layout">
+      <div class="cart-items">
+        @for (item of items; track item.product._id) {
+          <div class="cart-item">
+            <img
+              [src]="'http://localhost:3000/files/' + item.product.imgUrl"
+              [alt]="item.product.name"
+            />
+
+            <div class="item-info">
+              <h4>{{ item.product.name }}</h4>
+
+              <p class="item-price">
+                {{ item.price | currency: 'EGP ' }}
+              </p>
+
+              @if (item.price !== item.product.price) {
+                <p class="price-warning">
+                  Current price:
+                  {{ item.product.price | currency: 'EGP ' }}
+                </p>
+              }
+
+              <div class="quantity-control">
+                <button
+                  (click)="updateQuantity(item, item.quantity - 1)"
+                  [disabled]="item.quantity <= 1"
+                >
+                  -
+                </button>
+
+                <span>{{ item.quantity }}</span>
+
+                <button
+                  (click)="updateQuantity(item, item.quantity + 1)"
+                  [disabled]="item.quantity >= item.product.stock"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <div class="item-actions">
+              <strong>
+                {{ item.price * item.quantity | currency: 'EGP ' }}
+              </strong>
+
+              <button class="remove-btn" (click)="removeItem(item.product._id)">
+                <i class="bi bi-trash"></i>
+                Remove
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong>{{ total | currency: 'EGP ' }}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>Calculated at checkout</span>
+        </div>
+
+        <hr />
+
+        <div class="summary-row total-row">
+          <strong>Total</strong>
+          <strong>{{ total | currency: 'EGP ' }}</strong>
+        </div>
+
+        <button class="checkout-btn" routerLink="/checkout">Proceed to Checkout</button>
+
+        <a routerLink="/products" class="continue-shopping"> Continue Shopping </a>
+      </div>
+    </div>
+  }
+</div>

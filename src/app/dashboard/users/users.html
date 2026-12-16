@@ -1,0 +1,61 @@
+<div class="users-page">
+
+  <div class="users-header">
+    <div>
+      <h2>Users Management</h2>
+      <p>Manage all registered users</p>
+    </div>
+
+    <div class="users-count">
+      {{ users.length }} Users
+    </div>
+  </div>
+
+  <div class="users-search">
+    <i class="bi bi-search"></i>
+    <input
+      type="text"
+      placeholder="Search by name or email..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="searchUsers()"
+    />
+  </div>
+
+  <div class="users-table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Role</th>
+          <th>Joined</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (user of filteredUsers; track user._id) {
+          <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.phone || 'N/A' }}</td>
+            <td>
+              <span [class.admin-role]="user.role === 'admin'"
+                    [class.user-role]="user.role === 'user'">
+                {{ user.role }}
+              </span>
+            </td>
+            <td>{{ user.createdAt}}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty-state">
+              No users found.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+</div>

@@ -1,0 +1,72 @@
+
+<div class="faq-page">
+
+  <!-- Header -->
+  <div class="faq-header">
+    <span class="faq-label">HELP CENTER</span>
+    <h1>Frequently Asked Questions</h1>
+    <p>
+      Have questions? We've got answers.
+      Find everything you need to know about shopping with us.
+    </p>
+  </div>
+
+  <!-- FAQ Content -->
+  <div class="faq-container">
+
+    <div class="faq-intro">
+      <h2>Common Questions</h2>
+      <p>Here are some of the questions our customers ask most often.</p>
+    </div>
+
+    <div class="faq-list">
+
+      @for (faq of faqs; track faq._id; let i = $index) {
+        <div class="faq-item" [class.active]="activeFaq === i">
+
+          <button
+            class="faq-question"
+            type="button"
+            (click)="toggleFaq(i)"
+          >
+            <span>{{ faq.question }}</span>
+
+            <i
+              class="bi"
+              [class.bi-plus-lg]="activeFaq !== i"
+              [class.bi-dash-lg]="activeFaq === i"
+            ></i>
+          </button>
+
+          @if (activeFaq === i) {
+            <div class="faq-answer">
+              <p>{{ faq.answer }}</p>
+            </div>
+          }
+
+        </div>
+      } @empty {
+        <div class="faq-empty">
+          <i class="bi bi-question-circle"></i>
+          <h3>No FAQs Available</h3>
+          <p>We're currently updating our frequently asked questions.</p>
+        </div>
+      }
+
+    </div>
+
+    <!-- Contact Section -->
+    <div class="faq-contact">
+      <div>
+        <h3>Still have questions?</h3>
+        <p>Can't find the answer you're looking for? Contact our team.</p>
+      </div>
+
+      <a routerLink="/contact-us" class="contact-btn">
+        Contact Us
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,85 @@
+<div class="faq-page">
+  <div class="page-header">
+    <div>
+      <h2>FAQ Management</h2>
+      <p>Manage frequently asked questions displayed on your website.</p>
+    </div>
+
+    <button class="add-btn" (click)="openAddForm()">
+      <i class="bi bi-plus-lg"></i>
+      Add New FAQ
+    </button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="faq-stats">
+    <div class="stat-card">
+      <i class="bi bi-question-circle"></i>
+      <div>
+        <h3>{{ faqs.length }}</h3>
+        <p>Total Questions</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <i class="bi bi-sort-numeric-down"></i>
+      <div>
+        <h3>{{ faqs.length ? faqs[0].order : 0 }}</h3>
+        <p>First Display Order</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ List -->
+  <div class="faq-container">
+    <div class="section-header">
+      <h3>All Questions</h3>
+      <span>{{ faqs.length }} FAQs</span>
+    </div>
+
+    @if (loading) {
+      <div class="empty-state">Loading FAQs...</div>
+    } @else if (faqs.length === 0) {
+      <div class="empty-state">
+        <i class="bi bi-chat-square-text"></i>
+        <h4>No FAQs found</h4>
+        <p>Start by adding your first frequently asked question.</p>
+      </div>
+    } @else {
+      @for (item of faqs; track item._id) {
+        <div class="faq-item">
+          <div class="faq-number">
+            {{ item.order }}
+          </div>
+
+          <div class="faq-content">
+            <h4>{{ item.question }}</h4>
+            <p>{{ item.answer }}</p>
+          </div>
+
+          <div class="faq-actions">
+            <button class="edit-btn" (click)="openEditForm(item)">
+              <i class="bi bi-pencil-square"></i>
+              Edit
+            </button>
+
+            <button class="delete-btn" (click)="deleteFaq(item._id)">
+              <i class="bi bi-trash"></i>
+              Delete
+            </button>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Add / Edit Modal -->
+  @if (showForm) {
+    <app-add-edit-faq
+      [selectedFaq]="selectedFaq"
+      [nextOrder]="faqs.length + 1"
+      (saved)="onFaqSaved()"
+      (closed)="closeForm()"
+    />
+  }
+</div>

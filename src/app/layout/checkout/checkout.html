@@ -1,0 +1,97 @@
+
+<div class="checkout-container">
+
+  <div class="checkout-header">
+    <h1>Checkout</h1>
+    <p>Complete your order by providing your delivery information.</p>
+  </div>
+
+  @if (loading) {
+    <div class="loading">Loading checkout...</div>
+  } @else {
+
+    <div class="checkout-layout">
+
+      <!-- Delivery Information -->
+      <div class="checkout-form">
+        <h2>Delivery Information</h2>
+
+        <div class="form-group">
+          <label for="address">Delivery Address</label>
+          <textarea
+            id="address"
+            name="address"
+            [(ngModel)]="address"
+            placeholder="Enter your full delivery address"
+            rows="4"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            [(ngModel)]="phone"
+            placeholder="Enter your phone number"
+            required
+          />
+        </div>
+
+        @if (errorMessage) {
+          <p class="error-message">{{ errorMessage }}</p>
+        }
+      </div>
+
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <h2>Order Summary</h2>
+
+        <div class="summary-items">
+          @for (item of items; track item._id) {
+            <div class="summary-item">
+
+              <img
+                [src]="staticURL + item.product.imgUrl"
+                [alt]="item.product.name"
+              />
+
+              <div class="item-details">
+                <h4>{{ item.product.name }}</h4>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p>{{ item.price | currency:'EGP ' }}</p>
+              </div>
+
+              <strong>
+                {{ item.price * item.quantity | currency:'EGP ' }}
+              </strong>
+
+            </div>
+          }
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <strong>{{ subtotal | currency:'EGP ' }}</strong>
+        </div>
+
+        <button
+          class="place-order-btn"
+          (click)="placeOrder()"
+          [disabled]="submitting || items.length === 0"
+        >
+          @if (submitting) {
+            Processing...
+          } @else {
+            Place Order
+          }
+        </button>
+
+      </div>
+
+    </div>
+  }
+
+</div>

@@ -1,0 +1,24 @@
+<div class="products-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Manage the Categories</h1>
+
+    <button class="add-product-btn" routerLink="/dashboard/categories/add">
+      <i class="bi bi-plus-lg"></i>
+      + Add Category
+    </button>
+  </div>
+
+  @for (category of categories; track category._id) {
+    <section class="category-section">
+      <app-category-card [category]="category"></app-category-card>
+    </section>
+  }
+
+  @if (categories.length === 0) {
+    <div class="empty-products">
+      <h3>No Products Available</h3>
+      <p>We couldn't find any products right now.</p>
+    </div>
+  }
+</div>

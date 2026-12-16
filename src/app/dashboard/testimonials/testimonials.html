@@ -1,0 +1,145 @@
+<div class="testimonials-page">
+  <div class="page-header">
+    <div>
+      <h2>Testimonials</h2>
+      <p>Manage customer feedback displayed on your website.</p>
+    </div>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="bi bi-chat-square-text"></i>
+      </div>
+      <div>
+        <h3>{{ testimonials.length }}</h3>
+        <p>Total Testimonials</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon approved-icon">
+        <i class="bi bi-check-circle"></i>
+      </div>
+      <div>
+        <h3>{{ approvedCount }}</h3>
+        <p>Published</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon pending-icon">
+        <i class="bi bi-clock"></i>
+      </div>
+      <div>
+        <h3>{{ pendingCount }}</h3>
+        <p>Pending Review</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials Table -->
+  <div class="table-container">
+    <div class="table-header">
+      <h3>Customer Reviews</h3>
+      <span>{{ testimonials.length }} reviews</span>
+    </div>
+
+    @if (loading) {
+      <div class="loading">Loading testimonials...</div>
+    } @else if (testimonials.length === 0) {
+      <div class="empty-state">
+        <i class="bi bi-chat-square-dots"></i>
+        <h4>No testimonials yet</h4>
+        <p>Customer testimonials will appear here.</p>
+      </div>
+    } @else {
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Message</th>
+              <th>Rating</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (testimonial of testimonials; track testimonial._id) {
+              <tr>
+                <td>
+                  <div class="customer-info">
+                    <div class="customer-avatar">
+                      {{ testimonial.user.name.charAt(0).toUpperCase() }}
+                    </div>
+                    <div>
+                      <strong>{{ testimonial.user.name }}</strong>
+                      <small>{{ testimonial.user.email }}</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td>
+                  <p class="message">{{ testimonial.message }}</p>
+                </td>
+
+                <td>
+                  <div class="rating">
+                    @for (star of [1, 2, 3, 4, 5]; track star) {
+                      <i
+                        class="bi"
+                        [class.bi-star-fill]="star <= testimonial.rate"
+                        [class.bi-star]="star > testimonial.rate"
+                      >
+                      </i>
+                    }
+                  </div>
+                </td>
+
+                <td>
+                  {{ testimonial.createdAt | date: 'mediumDate' }}
+                </td>
+
+                <td>
+                  <span
+                    class="status"
+                    [class.published]="testimonial.isApproved"
+                    [class.pending]="!testimonial.isApproved"
+                  >
+                    {{ testimonial.isApproved ? 'Published' : 'Pending' }}
+                  </span>
+                </td>
+
+                <td>
+                  <div class="actions">
+                    <button
+                      class="approve-btn"
+                      [class.hide-btn]="testimonial.isApproved"
+                      (click)="toggleApproval(testimonial._id)"
+                    >
+                      <i
+                        class="bi"
+                        [class.bi-eye-slash]="testimonial.isApproved"
+                        [class.bi-eye]="!testimonial.isApproved"
+                      >
+                      </i>
+                      {{ testimonial.isApproved ? 'Hide' : 'Publish' }}
+                    </button>
+
+                    <button class="delete-btn" (click)="deleteTestimonial(testimonial._id)">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>
